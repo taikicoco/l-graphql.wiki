@@ -3,61 +3,63 @@ type Anime {
     animeId: Int!
     name: String!
     imgUrl: String
-    prefecture: [Prefecture!]!
+    prefecture:[Prefecture!]
 }
 
 extend type Query {
-    allAnime: [Anime!]
-    allAnimeByAnimeIds(animeIds: [Int!]): [Anime!]
+    animes: [Anime!]
+    animesByAnimeIds(animeIds: [Int!]!): [Anime!]
+    anime(animeId: Int!): Anime
 }
 
 type Country {
     countryId: Int!
     name: String!
-    imgUrl: String!
+    imgUrl: String
+}
+
+extend type Query {
+    countries: [Country!]
+    country(countryId: Int!): Country
 }
 
 type Gender {
-    genderID: Int!
+    genderId: Int!
     gender: String!
+}
+
+extend type Query {
+    genders: [Gender!]
+    gender(genderId:Int!): Gender
 }
 
 type Guide {
     guideId: Int!
-    name: String!
-    age: Int
-    favoriteCharacter: String
-    genderId: Int!
-    countryId: Int!
-    gender: Gender
-    country: Country
-    guideImg: [GuideImg]
-    contactAddress: [GuideContactAddress]
-    anime: [Anime]
-    prefecture: [Prefecture]
-}
-
-type GuideImg {
-    guideImgId: Int!
-    guideId: Int!
-    imgUrl: String!
-}
-
-type GuideContactAddress {
-    guideContactAddressId: Int!
-    guideId: Int!
-    address: String!
+    name:String!
+    age: Int!
+    comment: String
+    stance: String
+    favoriteCharacter:String
+    gender:Gender!
+    country:Country!
 }
 
 extend type Query {
-    allGuideByAnimeIdsAndPrefectureIds(animeIds: [Int!], prefectureIds: [Int!]): [Guide!]
+    guides: [Guide!]
+    guide(guideId: Int!): Guide
+    guideByAnimeIdsAndPrefectureIds(animeIds: [Int!], prefectureIds: [Int!]): [Guide!]
 }
 
 type Prefecture {
     prefectureId: Int!
-    animeId: Int!
     name: String!
-    spot: [Spot!]!
+    animeId: Int
+    spot: [Spot!]
+}
+
+extend type Query {
+    prefecture(prefectureId: Int!): Prefecture
+    prefectures: [Prefecture!]
 }
 
 type Spot {
@@ -66,4 +68,10 @@ type Spot {
     animeImgUrl: String
     realImgUrl: String
     address: String
+}
+
+extend type Query {
+    spots: [Spot!]
+    spot(spotId: Int!): Spot
+}
 ```
